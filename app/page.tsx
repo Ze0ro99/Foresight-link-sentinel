@@ -1,5 +1,3 @@
-import ResearchWorkspace from '@/components/ResearchWorkspace';
-
-export default function HomePage() {
-  return <ResearchWorkspace />;
-}
+import { PORTAL } from "@/lib/portal-contract.mjs";
+const features = ["URL normalization and public-host input checks","Evidence-based findings and remediation notes","SSRF-safe fetch architecture gate","Optional agent and contract recommendations (draft only)","Network-separated integration endpoints"];
+export default function Home() { return <main className="page"><div className="top">FORESIGHT PATHS · PORTAL / {PORTAL.id.toUpperCase()}</div><section className="card"><p>INDEPENDENT PRODUCT WORKSPACE</p><h1>Foresight Link Sentinel</h1><p>Passive URL and application security review</p><div className="grid">{features.map((item) => <div className="item" key={item}>{item}</div>)}</div><p style={{marginTop:28}}>Live features are enabled only after the relevant data contracts, authentication, network isolation and acceptance tests are verified. This starter does not access or change payment history.</p></section></main>; }
