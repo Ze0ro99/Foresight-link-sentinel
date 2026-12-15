@@ -8,7 +8,7 @@
 .sentinel-manifest>p{font-size:11px}
 .sentinel-manifest-form{display:grid;gap:10px;margin:14px 0}
 .sentinel-manifest-form label{display:grid;gap:7px;color:var(--muted);font-size:11px}
-.sentinel-manifest-form input{width:100%;min-width:0;min-height:150px;padding:12px;border-radius:9px;border:1px solid var(--line);background:#080f1c;color:var(--text);font:12px/1.5 ui-monospace,monospace}
+.sentinel-manifest-form textarea{width:100%;min-width:0;min-height:150px;padding:12px;border-radius:9px;border:1px solid var(--line);background:#080f1c;color:var(--text);font:12px/1.5 ui-monospace,monospace}
 .sentinel-manifest-form button{justify-self:start;padding:12px 15px;border-radius:9px;border:1px solid #35d6d0;background:#0e5557;color:#e8ffff;font-size:11px;font-weight:700}
 .sentinel-finding{display:grid!important;gap:5px!important;justify-content:stretch!important}
 .sentinel-finding small{font-size:10px;line-height:1.5;color:var(--muted)}
