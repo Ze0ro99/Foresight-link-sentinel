@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import { analyzePublicUrl } from "@/lib/domain.mjs";
+import { analyzePackageManifest, analyzePublicUrl } from "@/lib/domain.mjs";
 type Analysis=ReturnType<typeof analyzePublicUrl>;
+type ManifestAnalysis=ReturnType<typeof analyzePackageManifest>;
 const LABELS:Record<string,string>={
  insecure_http:"Uses HTTP rather than HTTPS",ip_literal:"Uses a direct IP address",
  internationalized_hostname:"Hostname uses IDN/punycode encoding",many_subdomain_labels:"Contains an unusually long subdomain chain",
@@ -16,7 +17,9 @@ const LABELS:Record<string,string>={
 };
 export default function LinkSentinelWorkspace(){
  const [input,setInput]=useState("");const [result,setResult]=useState<Analysis|null>(null);const [error,setError]=useState("");
+ const [manifestInput,setManifestInput]=useState("");const [manifestResult,setManifestResult]=useState<ManifestAnalysis|null>(null);const [manifestError,setManifestError]=useState("");
  function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setError("");if(!input.trim()){setResult(null);setError("Enter a URL to inspect.");return;}setResult(analyzePublicUrl(input.trim()));}
+ function submitManifest(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setManifestError("");if(!manifestInput.trim()){setManifestResult(null);setManifestError("Paste a package.json document to inspect.");return;}setManifestResult(analyzePackageManifest(manifestInput));}
  const rejected=result?.status==="rejected";
  return <main className="page">
   <div className="top">FORESIGHT PATHS · LINK SENTINEL</div>
