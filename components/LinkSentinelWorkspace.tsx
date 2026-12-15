@@ -45,5 +45,28 @@ export default function LinkSentinelWorkspace(){
     </>}
    </section>}
   </section>
+
+  <details className="sentinel-manifest">
+   <summary>Inspect an application package.json locally</summary>
+   <p>Paste a manifest to review dependency specifications and install scripts. The text stays in this page: no packages are installed, no scripts are run, and no network request is made.</p>
+   <form className="sentinel-manifest-form" onSubmit={submitManifest}>
+    <label>package.json<textarea aria-label="Paste package.json" value={manifestInput} onChange={e=>setManifestInput(e.target.value)} placeholder={'{"name":"my-app","scripts":{}}'} rows={8} spellCheck={false} /></label>
+    <button type="submit">Review manifest locally</button>
+   </form>
+   {manifestError&&<div className="sentinel-error" role="alert">{manifestError}</div>}
+   {manifestResult&&<section className="sentinel-results" aria-live="polite">
+    <div className="sentinel-results-head"><div><small>STATIC MANIFEST REVIEW</small><h2>{manifestResult.status==="rejected"?"Manifest rejected":manifestResult.status.replaceAll("_"," ")}</h2></div><span className={"sentinel-status "+manifestResult.status}>{manifestResult.status.replaceAll("_"," ")}</span></div>
+    {manifestResult.status==="rejected"?<div className="sentinel-error">{manifestResult.reason==="invalid_json"?"The input is not valid JSON.":manifestResult.reason==="manifest_too_large"?"The manifest exceeds the 256 KB review limit.":"A non-empty JSON object is required."}</div>:<>
+     <div className="sentinel-metrics">
+      <div><small>Package</small><strong>{manifestResult.packageName||"Not declared"}</strong></div>
+      <div><small>Version</small><strong>{manifestResult.version||"Not declared"}</strong></div>
+      <div><small>Dependencies</small><strong>{manifestResult.dependencyCount}</strong></div>
+     </div>
+     {manifestResult.findings.length?<div className="sentinel-warnings"><h3>Review findings</h3>{manifestResult.findings.map((finding,i)=><div className="sentinel-warning" key={finding.code+"-"+i}><span className={"sentinel-dot "+finding.level}/><div className="sentinel-finding"><strong>{finding.title}</strong><small>{finding.recommendation}</small></div></div>)}</div>:<p>No manifest heuristics were triggered. This is not a vulnerability clearance.</p>}
+     <p className="sentinel-foot">Network access: none · Package installation: none · Script execution: none · Verdict: static review only. This does not check CVEs, package integrity, lockfile contents or transitive source code.</p>
+    </>}
+   </section>}
+  </details>
+
  </main>;
 }
