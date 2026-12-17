@@ -24,3 +24,8 @@ Copy `.env.example` to `.env.local` and provide only approved server-side values
 
 ## Safety status
 This is the isolated portal foundation. Features requiring user authorization, security review, Pi policy approval or a live provider contract remain disabled until their acceptance tests pass.
+
+
+## Static package manifest review
+
+The workspace can review a user-pasted `package.json` locally for install lifecycle hooks, download/dynamic-execution commands, floating dependency versions, direct Git/URL dependency sources and basic project metadata. It does not install packages, execute scripts, fetch a target, resolve dependencies or make a security verdict. It does not replace lockfile, source-code, dependency-advisory or runtime analysis.
