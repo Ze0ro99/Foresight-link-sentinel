@@ -1,2 +1,7 @@
 import LinkSentinelWorkspace from "@/components/LinkSentinelWorkspace";
-export default function Home(){return <LinkSentinelWorkspace/>;}
+import { resolvePortalNetwork } from "@/lib/portal-contract.mjs";
+
+export default function Home(){
+  const network = resolvePortalNetwork(process.env);
+  return <LinkSentinelWorkspace network={network}/>;
+}
