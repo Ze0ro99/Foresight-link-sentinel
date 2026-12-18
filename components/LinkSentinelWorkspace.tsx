@@ -1,8 +1,10 @@
 "use client";
 import { useState } from "react";
+import type { PortalNetwork } from "@/lib/portal-contract.mjs";
 import { analyzePackageManifest, analyzePublicUrl } from "@/lib/domain.mjs";
 type Analysis=ReturnType<typeof analyzePublicUrl>;
 type ManifestAnalysis=ReturnType<typeof analyzePackageManifest>;
+type Props={network:PortalNetwork};
 const LABELS:Record<string,string>={
  insecure_http:"Uses HTTP rather than HTTPS",ip_literal:"Uses a direct IP address",
  internationalized_hostname:"Hostname uses IDN/punycode encoding",many_subdomain_labels:"Contains an unusually long subdomain chain",
@@ -15,14 +17,15 @@ const LABELS:Record<string,string>={
  private_or_reserved_ipv4:"Private or reserved IPv4 addresses are not accepted",
  private_or_reserved_ipv6:"Private or reserved IPv6 addresses are not accepted"
 };
-export default function LinkSentinelWorkspace(){
+export default function LinkSentinelWorkspace({network}:Props){
  const [input,setInput]=useState("");const [result,setResult]=useState<Analysis|null>(null);const [error,setError]=useState("");
  const [manifestInput,setManifestInput]=useState("");const [manifestResult,setManifestResult]=useState<ManifestAnalysis|null>(null);const [manifestError,setManifestError]=useState("");
  function submit(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setError("");if(!input.trim()){setResult(null);setError("Enter a URL to inspect.");return;}setResult(analyzePublicUrl(input.trim()));}
  function submitManifest(event:React.FormEvent<HTMLFormElement>){event.preventDefault();setManifestError("");if(!manifestInput.trim()){setManifestResult(null);setManifestError("Paste a package.json document to inspect.");return;}setManifestResult(analyzePackageManifest(manifestInput));}
  const rejected=result?.status==="rejected";
  return <main className="page">
-  <div className="top">FORESIGHT PATHS · LINK SENTINEL</div>
+  <div className="top">FORESIGHT PATHS · LINK SENTINEL <span className={`network-indicator ${network}`} role="status">{network==="unconfigured"?"NETWORK NOT CONFIGURED":network.toUpperCase()}</span></div>
+  {network==="unconfigured"&&<div className="sentinel-error network-configuration-warning" role="alert">This deployment has no valid PORTAL_NETWORK setting. Local inspection remains available; no Pi network endpoint is selected.</div>}
   <section className="card">
    <p>PASSIVE APPLICATION-LINK INSPECTOR</p><h1>Foresight Link Sentinel</h1>
    <p>Inspect URL structure, destination syntax and common redirect/tracking signals locally in this browser. The entered URL is not fetched, resolved through DNS or submitted to a third-party scanner.</p>
