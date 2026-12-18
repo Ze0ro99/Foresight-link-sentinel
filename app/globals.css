@@ -15,3 +15,11 @@
 .sentinel-dot.review{background:#e8ac52}
 .sentinel-dot.warning{background:#e36d65}
 @media(max-width:600px){.sentinel-manifest-form button{width:100%}}
+
+
+.network-indicator{margin-left:auto;padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:9px;letter-spacing:.08em;white-space:nowrap}
+.network-indicator.mainnet{border-color:#36a37d;color:#8ce0b6;background:#36a37d14}
+.network-indicator.testnet{border-color:#4e8ccc;color:#a7d5ff;background:#4e8ccc14}
+.network-indicator.unconfigured{border-color:#b96b6b;color:#ffb5b5;background:#b96b6b14}
+.network-configuration-warning{margin:18px 0 0}
+@media(max-width:600px){.top{flex-wrap:wrap}.network-indicator{margin-left:0}}
